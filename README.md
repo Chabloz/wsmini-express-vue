@@ -50,6 +50,13 @@ Default addresses:
 - Backend (Express): http://localhost:3000
 - WebSocket (WsMini): ws://localhost:3000/ws
 
+You can also start each service independently:
+
+```bash
+npm run dev          # Frontend only
+npm run dev:server   # Backend only
+```
+
 ## 5. Production build
 
 Build the frontend:
@@ -60,7 +67,55 @@ npm run build
 
 The generated static files are available in the `dist/` directory.
 
-The Express backend must be started separately in production.
+You can preview the production build locally:
+
+```bash
+npm run preview
+```
+
+## 6. Deployment
+
+The application consists of two parts that must be deployed separately.
+
+### Frontend
+
+Build the Vue application:
+
+```bash
+npm run build
+```
+
+Serve the contents of `dist/` using a web server such as Nginx.
+
+### Backend
+
+Start the Express server:
+
+```bash
+npm start
+```
+
+The Express server handles both HTTP API requests and WebSocket connections through WsMini.
+
+### Reverse proxy
+
+Configure your reverse proxy (Nginx, for example) to route requests:
+
+| Path | Destination |
+|---|---|
+| `/` | Vue static files (`dist/`) |
+| `/api/` | Express HTTP API |
+| `/ws` | Express WebSocket server (WsMini) |
+
+Make sure your reverse proxy supports WebSocket connections through HTTP Upgrade headers.
+
+Use HTTPS for the frontend and WSS for WebSocket connections.
+
+### Environment variables
+
+Configure production environment variables directly on your server.
+
+Never commit production secrets, passwords or private API keys to Git.
 
 ---
 
